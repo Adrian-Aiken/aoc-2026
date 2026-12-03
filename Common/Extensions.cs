@@ -38,5 +38,10 @@ namespace AOC
         {
             return sequence.SelectMany((x, i) => sequence.Skip(i + 1), (x, y) => (x, y));
         }
+
+        public static string Rotate(this string str, int n)
+        {
+            return str.Substring(n) + str.Substring(0, n);
+        }
     }
 }
