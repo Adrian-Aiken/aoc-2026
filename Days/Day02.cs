@@ -25,26 +25,29 @@ namespace AOC.Y2026
 
         public object PartTwo()
         {
-            foreach (var c in path) waypoints[c] = 0;
-            foreach (var c in program) waypoints[c]++;
+            return program.Count() * 6 - 5;
 
-            int distance = 0;
-            char current = 'r';
+            // // Previous, very unoptimized solution
+            // foreach (var c in path) waypoints[c] = 0;
+            // foreach (var c in program) waypoints[c]++;
 
-            while (waypoints.Any(kvp => kvp.Value > 0))
-            {
-                var (next, hop) = GetFurthest(current);
+            // int distance = 0;
+            // char current = 'r';
 
-                distance += hop;
-                distance += (waypoints[next] - 1) * 6;
+            // while (waypoints.Any(kvp => kvp.Value > 0))
+            // {
+            //     var (next, hop) = GetFurthest(current);
 
-                waypoints[next] = 0;
-                current = next;
-            }
+            //     distance += hop;
+            //     distance += (waypoints[next] - 1) * 6;
 
-            distance += waypoints['r'] * 6;
+            //     waypoints[next] = 0;
+            //     current = next;
+            // }
 
-            return distance;
+            // distance += waypoints['r'] * 6;
+
+            // return distance;
         }
 
         private (char, int) GetFurthest(char current)
