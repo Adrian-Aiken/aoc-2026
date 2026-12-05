@@ -42,6 +42,8 @@ namespace AOC.Y2026
             return -1;
         }
 
+        // Slow, brute-force method. Good for generating every permutation, not 
+        // useful for efficiently solving the problem.
         private IEnumerable<string> GetNextCandidate(string barcode)
         {
             char[] chars = barcode.Distinct().Where(c => c != '?').ToArray();
